@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desafio PicPay — Transferências</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">PicPay<span class="brand-sub">Desafio API</span></span>
+      </div>
+      <span class="endpoint-pill">POST /transfer</span>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <div class="card-header">
+          <h1>Nova transferência</h1>
+          <p>Envie um valor de um pagador (<code>payer</code>) para um recebedor (<code>payee</code>).</p>
+        </div>
+
+        <form id="transfer-form" novalidate>
+          <div class="field">
+            <label for="value">Valor (R$)</label>
+            <div class="input-prefix">
+              <span class="prefix">R$</span>
+              <input
+                id="value"
+                name="value"
+                type="text"
+                inputmode="decimal"
+                placeholder="0,00"
+                autocomplete="off"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="payer">ID do pagador (payer)</label>
+            <input
+              id="payer"
+              name="payer"
+              type="text"
+              placeholder="ex.: id-do-pagador"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="payee">ID do recebedor (payee)</label>
+            <input
+              id="payee"
+              name="payee"
+              type="text"
+              placeholder="ex.: id-do-recebedor"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="submit-btn" class="btn-primary">
+              <span class="btn-label">Realizar transferência</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+            <button type="button" id="fill-demo-btn" class="btn-secondary">
+              Preencher exemplo
+            </button>
+          </div>
+        </form>
+
+        <div id="feedback" class="feedback hidden" role="status" aria-live="polite">
+          <div class="feedback-header">
+            <span id="feedback-badge" class="status-badge"></span>
+            <span id="feedback-time" class="feedback-time"></span>
+          </div>
+          <p id="feedback-message" class="feedback-message"></p>
+          <pre id="feedback-json" class="code-box"></pre>
+        </div>
+      </section>
+
+      <aside class="card history-card">
+        <div class="history-header">
+          <div>
+            <h2>Histórico da sessão</h2>
+            <p class="muted">Transferências testadas neste navegador</p>
+          </div>
+          <button type="button" id="clear-history-btn" class="btn-link">Limpar</button>
+        </div>
+
+        <ul id="history-list" class="history-list">
+          <li class="empty-state">Nenhuma transferência realizada ainda.</li>
+        </ul>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>Conectado à API local em <code>/transfer</code></span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
