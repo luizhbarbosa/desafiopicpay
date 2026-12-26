@@ -3,7 +3,7 @@ const TransferService = require("../services/TransferService")
 class TransferController {
   async execute(req, res) {
     try {
-      const { value, payer, payee } = req.body
+      const { value, payer, payee } = req.body || {}
 
       const service = new TransferService()
 
